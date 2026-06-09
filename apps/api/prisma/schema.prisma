@@ -1,0 +1,76 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String          @id @default(cuid())
+  email        String          @unique
+  passwordHash String
+  region       String          // ISO 3166-1 alpha-2
+  locale       String          @default("en")
+  createdAt    DateTime        @default(now())
+  deletedAt    DateTime?
+  logs         EmissionLog[]
+  goals        Goal[]
+  insights     Insight[]
+  actions      AdoptedAction[]
+
+  @@index([email, deletedAt])
+}
+
+model EmissionLog {
+  id          String   @id @default(cuid())
+  userId      String
+  category    String   // TRANSPORT | ENERGY | DIET | SHOPPING
+  activityKey String   // e.g. 'car_petrol', 'flight_short'
+  quantity    Float    // Amount in native unit
+  co2Kg       Float    // Computed CO2e in kg
+  loggedAt    DateTime @default(now())
+  notes       String?
+  user        User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, loggedAt])
+  @@index([userId, category])
+}
+
+model Goal {
+  id                     String   @id @default(cuid())
+  userId                 String
+  targetReductionPercent Float
+  startDate              DateTime
+  endDate              DateTime
+  status                 String   // ACTIVE | COMPLETED | FAILED
+  createdAt              DateTime @default(now())
+  user                   User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, status])
+}
+
+model Insight {
+  id                         String   @id @default(cuid())
+  userId                     String
+  weeklyChallengeTitle       String
+  weeklyChallengeDesc        String
+  weeklyChallengeCO2Savings Float
+  cards                      String   // Stringified JSON of InsightCard[]
+  createdAt                  DateTime @default(now())
+  user                       User     @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model AdoptedAction {
+  id          String    @id @default(cuid())
+  userId      String
+  actionKey   String
+  adoptedAt   DateTime  @default(now())
+  completedAt DateTime?
+  user        User      @relation(fields: [userId], references: [id])
+
+  @@index([userId, actionKey])
+}

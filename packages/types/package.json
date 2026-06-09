@@ -1,0 +1,14 @@
+{
+  "name": "@cw/types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for CarbonWise AI",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}

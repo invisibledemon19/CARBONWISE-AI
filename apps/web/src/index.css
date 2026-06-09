@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-forest-900 font-sans antialiased transition-colors duration-300;
+  }
+  
+  body.dark {
+    @apply bg-forest-950 text-forest-100;
+  }
+
+  /* Custom Focus Ring for Accessibility (WCAG 2.1 AA) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-forest-500 ring-offset-2 dark:ring-offset-forest-950;
+  }
+}
+
+/* Premium Glassmorphism & Custom Components */
+.glass-panel {
+  @apply bg-white/85 backdrop-blur-md border border-slate-200/50 shadow-sm transition-all duration-300;
+}
+
+.dark .glass-panel {
+  @apply bg-forest-900/80 backdrop-blur-md border border-forest-800/30 shadow-2xl;
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-sm border border-slate-200/30 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300;
+}
+
+.dark .glass-card {
+  @apply bg-forest-900/50 backdrop-blur-sm border border-forest-800/20 rounded-2xl shadow-xl hover:shadow-2xl hover:border-forest-700/30;
+}
+
+/* Custom Webkit Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full hover:bg-slate-300 transition-colors;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-forest-800 rounded-full hover:bg-forest-700 transition-colors;
+}
+
+/* Custom Micro-Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+  100% { transform: scale(0.95); opacity: 0.5; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.5s ease-in-out infinite;
+}
+
+/* Fade In Animations */
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
